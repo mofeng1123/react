@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    @apply bg-[#060a14] text-white overflow-hidden;
+    min-height: 100%;
+    background-image:
+      radial-gradient(circle at 50% 42%, rgba(0, 238, 255, 0.14) 0%, rgba(0, 238, 255, 0.05) 22%, transparent 56%),
+      radial-gradient(circle at 50% 100%, rgba(0, 176, 255, 0.12) 0%, transparent 38%),
+      linear-gradient(180deg, rgba(8, 18, 36, 0.96) 0%, rgba(3, 8, 20, 0.98) 54%, #04070f 100%),
+      linear-gradient(rgba(43, 118, 180, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(43, 118, 180, 0.08) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    background-position: center center, center center, center center, center center, center center;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(0, 240, 255, 0.08), transparent 12%, transparent 88%, rgba(0, 240, 255, 0.08)),
+      linear-gradient(180deg, rgba(0, 240, 255, 0.05), transparent 14%, transparent 86%, rgba(0, 240, 255, 0.05));
+    mix-blend-mode: screen;
+    opacity: 0.8;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 0.5px, transparent 0.5px);
+    background-size: 5px 5px;
+    opacity: 0.05;
+  }
+}
+
+@layer utilities {
+  .clip-path-hexagon {
+    clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+  }
+  
+  .clip-path-hexagon-reverse {
+    clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+  }
+  
+  .clip-path-button {
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  }
+  
+  .glow-border {
+    box-shadow:
+      0 0 12px rgba(0, 240, 255, 0.22),
+      0 0 28px rgba(0, 140, 255, 0.1),
+      inset 0 0 14px rgba(0, 240, 255, 0.12);
+    border: 1px solid rgba(0, 240, 255, 0.5);
+  }
+
+  .glow-text {
+    text-shadow:
+      0 0 8px rgba(0, 240, 255, 0.55),
+      0 0 18px rgba(0, 180, 255, 0.3);
+  }
+
+  .hud-panel {
+    background:
+      linear-gradient(180deg, rgba(13, 23, 46, 0.88) 0%, rgba(8, 18, 36, 0.72) 100%);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(0, 240, 255, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(180, 245, 255, 0.08),
+      0 0 18px rgba(0, 190, 255, 0.1),
+      0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .hud-grid-overlay {
+    background-image:
+      linear-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .hud-scanlines {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0, rgba(255, 255, 255, 0) 55%);
+    background-size: 100% 6px;
+    opacity: 0.2;
+  }
+}
